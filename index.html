@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.E.P.O. Monster Guide</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --card-bg: #1a1a22;
+    --card-border: #2e2e3a;
+    --accent: #e6433f;
+    --accent2: #ffb84d;
+    --text: #eaeaf0;
+    --text-dim: #9a9aab;
+    --lvl1: #4caf50;
+    --lvl2: #ffb84d;
+    --lvl3: #e6433f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    text-align: center;
+    padding: 40px 20px 24px;
+    background: linear-gradient(180deg, #1c1c26 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 2.4rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--text-dim);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  header a {
+    color: var(--accent2);
+  }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .filters button {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+  }
+
+  .filters button:hover,
+  .filters button.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 10px 24px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .card-img {
+    background: #0a0a0e;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    position: relative;
+  }
+
+  .card-img img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .danger-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #111;
+  }
+
+  .danger-1 { background: var(--lvl1); }
+  .danger-2 { background: var(--lvl2); }
+  .danger-3 { background: var(--lvl3); color: #fff; }
+
+  .card-body {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .card-body h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+
+  .stats dt {
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .stats dd {
+    margin: 0;
+  }
+
+  .stats .full-row {
+    grid-column: 1 / -1;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent2);
+    font-weight: 700;
+    margin: 10px 0 6px;
+  }
+
+  .combat, .notes {
+    font-size: 0.85rem;
+    color: #d2d2dc;
+  }
+
+  .combat ul, .notes ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+
+  .combat li, .notes li {
+    margin-bottom: 4px;
+  }
+
+  .behavior-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .behavior-tags span {
+    background: #2a2a36;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--card-border);
+  }
+
+  footer a { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>R.E.P.O. Monster Guide</h1>
+  <p>A quick-reference field guide for every monster in R.E.P.O., with stats, detection methods, and combat strategies. Source data: <a href="https://repo-2025horror.fandom.com/wiki/Monsters" target="_blank" rel="noopener">Repo Wiki - Monsters</a>.</p>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" data-level="all">All Monsters</button>
+  <button class="filter-btn" data-level="1">Danger Level 1</button>
+  <button class="filter-btn" data-level="2">Danger Level 2</button>
+  <button class="filter-btn" data-level="3">Danger Level 3</button>
+</div>
+
+<main class="grid" id="monster-grid">
+
+  <!-- DANGER LEVEL 1 -->
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/9/9d/Apex_Predator_Transparent.png" alt="Apex Predator" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Apex Predator</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>10 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>Impossible</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Flying enemy - cannot be killed in pits unless stunned or repeatedly knocked back, otherwise it floats back out unharmed.</li>
+          <li>Strength breakpoint is "Impossible," so it can never be picked up unstunned - rely on stun weapons or knockback.</li>
+          <li>Leaves a target alone after following them long enough due to the action timer "Leave" state.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/b/b3/Bella_monster.png" alt="Bella" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Bella</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>200</dd>
+        <dt>Damage</dt><dd>5 per hit</dd>
+        <dt>Detection</dt><dd>Blocking Path, Touch</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Ignores semibots entirely unless they block her path or grab her - simply stay out of her way to avoid a fight.</li>
+          <li>If she gets stuck on an object for too long, she will despawn regardless of normal despawn timing.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/6/6c/Birthday_Boy_monster.png" alt="Birthday Boy" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Birthday Boy</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>10 per hit</dd>
+        <dt>Detection</dt><dd>(After balloon pop) Sight, Proximity</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Completely ignores semibots, even if grabbed, unless one of its balloons is popped - then it hunts down the offender specifically.</li>
+          <li>Will crawl into hiding spots after its target, so do not try to hide from it once it's aggroed.</li>
+          <li>Flying enemy - needs to be stunned or repeatedly knocked back to be killed in a pit.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/9/94/Elsa_monster.png" alt="Elsa" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Elsa</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>600</dd>
+        <dt>Damage</dt><dd>30 per hit (5+25)</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>Impossible</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Highest HP of any monster (600) and impossible to pick up without stunning first.</li>
+          <li>Runs off at an accelerated speed when forced into the "Leave" state - one of the more visible examples of this mechanic.</li>
+          <li>Despite very high HP, only Light weight (1) once stunned, making stun + pit drops very effective.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/d/d9/Gnome_Transparent.png" alt="Gnome" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Gnome</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>20</dd>
+        <dt>Damage</dt><dd>10</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>None</dd>
+        <dt>Strength Breakpoint</dt><dd>0</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Very Light (0)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Lowest health in the game (20) - dies from a single good toss, but drops no Enemy Valuable orb.</li>
+          <li>Can be picked up immediately (breakpoint 0) and thrown at other monsters as low-damage makeshift projectiles.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/5/57/Peeper_Transparent.png" alt="Peeper" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Peeper</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>30</dd>
+        <dt>Damage</dt><dd>2 per second</dd>
+        <dt>Detection</dt><dd>Line of Sight</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>Impossible</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>Impossible</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>Depends (via Line of Sight)</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Detects only via line of sight and does not respond to noise - break sightlines to avoid its damage-over-time attack.</li>
+          <li>Cannot be picked up even when stunned (Impossible breakpoint both states) - low HP makes other kill methods preferable.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/4/4e/Shadow_Child_Transparent.png" alt="Shadow Child" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Shadow Child</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>50</dd>
+        <dt>Detection</dt><dd>Eye contact</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>1</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Only triggers via eye contact - avoid looking directly at it for too long to stay unnoticed.</li>
+          <li>Does not react to sound, unlike most other monsters.</li>
+          <li>50 damage per hit is severe for a Level 1 enemy - break eye contact early before it engages.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/9/99/Spewer_Transparent.png" alt="Spewer" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Spewer</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>65</dd>
+        <dt>Damage</dt><dd>10 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Small</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Low 65 HP makes it easy to kill with cheap valuables (e.g. ~$600 items) for a guaranteed orb worth $2K+ - a strong "trade."</li>
+          <li>If carried while attached to a semibot, its vomit attack doesn't alert other monsters, though proximity detection can still trigger them.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="1">
+    <div class="card-img">
+      <span class="danger-badge danger-1">Level 1</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/d/d5/Tick_monster.png" alt="Tick" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Tick</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>10 normal / 20-100 if drained</dd>
+        <dt>Damage</dt><dd>10 per hit</dd>
+        <dt>Detection</dt><dd>(When holding something) Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>None (unless full)</dd>
+        <dt>Strength Breakpoint</dt><dd>0</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Ignores semibots unless it sees a tractor beam holding something - avoid carrying items near an unaware Tick.</li>
+          <li>Only drops a Small orb if it reaches full HP (100) from draining; otherwise kills yield nothing.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- DANGER LEVEL 2 -->
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/2/2b/Animal_Transparent.png" alt="Animal" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Animal</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>2 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>3</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>No</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Does not attack crouched players - crouching is a reliable way to avoid its aggression entirely.</li>
+          <li>Very low per-hit damage (2) makes it one of the least threatening Level 2 monsters in direct combat.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/8/8a/Banger_Transparent.png" alt="Banger" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Banger</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>50</dd>
+        <dt>Damage</dt><dd>Varies</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>None</dd>
+        <dt>Strength Breakpoint</dt><dd>0</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Very Light (0)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Drops no orb, but its predictable death explosion makes it a useful makeshift grenade against other monsters.</li>
+          <li>Very Light weight (0) and breakpoint 0 means it can be picked up and thrown immediately.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/b/b5/Bowtie_Transparent.png" alt="Bowtie" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Bowtie</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>200</dd>
+        <dt>Damage</dt><dd>5 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>7</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>5</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>One of the monsters that runs off at an accelerated rate when forced into the "Leave" state - watch for sudden sprints.</li>
+          <li>Heavy weight (3) means a high strength requirement even when stunned (breakpoint 5).</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/7/74/Chef_Transparent.png" alt="Chef" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Chef</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>10 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>2</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Leaps/charges at semibots, so it can be baited into running off a ledge into a pit for an easy kill.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/0/0a/Gambit_monster.png" alt="Gambit" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Gambit</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>Red wheel: 50 / Black wheel: sets HP to 1 / Interruption: 60</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>3</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Its "black wheel" attack sets a target's HP to 1 - extremely punishing if it lands, treat this enemy with high priority.</li>
+          <li>Interrupting its wheel attack deals 60 damage to the target instead - avoid interacting with it mid-spin if possible.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/a/a6/Headgrab_monster.png" alt="Headgrab" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Headgrab</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>Normal: 5 / Dropkick: 15 (5+10)</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Watch for its dropkick attack (15 total damage) which hits harder than its normal melee.</li>
+          <li>Light weight (1) and breakpoint 0 when stunned makes it easy to lift and pit once stunned.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/4/45/Heart_Hugger_monster.png" alt="Heart Hugger" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Heart Hugger</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>300</dd>
+        <dt>Damage</dt><dd>30 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>High HP (300) and 30 damage per hit make this one of the harder Level 2 fights without stunning gear.</li>
+          <li>Breakpoint drops to 0 when stunned, so a stun weapon trivializes lifting/pitting it despite its Heavy weight.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/2/2c/Hidden_Transparent.png" alt="Hidden" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Hidden</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>100</dd>
+        <dt>Damage</dt><dd>None</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>1</dd>
+        <dt>Weight</dt><dd>Medium (2)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Deals no listed direct damage, making it one of the safer monsters to engage despite still being aggressive.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/2/2c/Mentalist_Transparent.png" alt="Mentalist" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Mentalist</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>50</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>50 damage per hit is severe for Level 2 - prioritize stunning before it lands an attack.</li>
+          <li>Breakpoint drops to 0 once stunned despite Heavy weight, making follow-up pit kills easy.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/4/43/Oogly_monster.png" alt="Oogly" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Oogly</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>200</dd>
+        <dt>Damage</dt><dd>4 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>The only monster that both roams on a path AND teleports - its movement pattern is unpredictable.</li>
+          <li>Its vision cone is highlighted bright green and always points downward, acting like a spotlight that's easy to dodge by staying outside the lit area.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/7/77/Rugrat_Transparent.png" alt="Rugrat" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Rugrat</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>150</dd>
+        <dt>Damage</dt><dd>19-225 (depends on valuable picked up)</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Damage scales with whichever valuable it has picked up (19-225) - keep valuables out of its reach when possible.</li>
+          <li>Light weight (1) and breakpoint 0 stunned makes it quick to pit once stunned.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="2">
+    <div class="card-img">
+      <span class="danger-badge danger-2">Level 2</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/2/25/Upscream_Transparent.png" alt="Upscream" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Upscream</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>50</dd>
+        <dt>Damage</dt><dd>10</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Medium</dd>
+        <dt>Strength Breakpoint</dt><dd>4</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>0</dd>
+        <dt>Weight</dt><dd>Light (1)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Low HP (50) relative to its Medium orb makes it a good "trade" target for cheap valuables.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- DANGER LEVEL 3 -->
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/0/08/Cleanup_Crew_monster.png" alt="Cleanup Crew" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Cleanup Crew</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>350</dd>
+        <dt>Damage</dt><dd>Head explosion: 85 (75+10) / Melee: 60 (20+40) / Radiation: 15 per second</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>13</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>5</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Has full 360-degree vision from its many heads - can spot semibots from behind, beside, above, or below. Hiding behind cover is the only reliable way to break detection.</li>
+          <li>Its exploding head can be used as a makeshift grenade against other monsters, dealing good damage on impact.</li>
+          <li>Radiation damage (15/sec) lingers, so disengage quickly rather than trading hits.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/b/ba/Clown_beamer.png" alt="Clown" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Clown</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>250</dd>
+        <dt>Damage</dt><dd>Ranged: 100 (30+70) / Melee: 60 (10+50)</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>13</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>3</dd>
+        <dt>Weight</dt><dd>Very Heavy (4)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Its laser is slow and easily telegraphed - bait it to fire toward another monster to land a free kill on that target.</li>
+          <li>Pressing its nose 3 times triggers an explosion dealing 300 damage to nearby monsters, killing almost anything except Cleanup Crew, Trudge, Loom, or Elsa - a strong "trade" against large monsters.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/2/20/Headman_Transparent.png" alt="Headman" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Headman</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>250</dd>
+        <dt>Damage</dt><dd>50</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>13</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>3</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Can attack players hiding under objects - when fleeing, prioritize open-ended hiding spots so you can exit the far side if it approaches.</li>
+          <li>Can be baited: exit the far side of a hiding spot just as it starts to crouch-attack, wasting its time and letting you escape or counterattack.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/4/4c/Huntsman_Transparent.png" alt="Huntsman" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Huntsman</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>250</dd>
+        <dt>Damage</dt><dd>100</dd>
+        <dt>Detection</dt><dd>Sound, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>1</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Completely blind, but hears 5x better than any other monster - sounds audible from 5 tiles away can be heard by it from 25 tiles. Crouch-walk to stay silent.</li>
+          <li>Cannot distinguish semibot sounds from monster sounds - bait it to fire at another monster standing between you and it by making noise.</li>
+          <li>Its shot will instantly end the level's idle timer for all monsters if triggered early.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/2/20/Loom_monster.png" alt="Loom" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Loom</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>500</dd>
+        <dt>Damage</dt><dd>Clap: 100 / Shockwave: 25 (physics)</dd>
+        <dt>Detection</dt><dd>Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>13</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>5</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Always knows exactly where its target is - line of sight tricks do not work against it.</li>
+          <li>Never hide from a Loom: it can reach under hiding spots, hit hard, and can stunlock a solo player. Always keep moving.</li>
+          <li>Despite 500 HP, persistent C.A.R.T. ramming on a stunned Loom can kill it even early in a run.</li>
+          <li>Appears to follow a different despawn system - it eventually retreats and despawns on its own despite constantly tailing players.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/a/ad/Reaper_Transparent.png" alt="Reaper" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Reaper</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>250</dd>
+        <dt>Damage</dt><dd>10 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch, Sound</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>9</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>1</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>One of the monsters that sprints off at an accelerated rate when forced into the "Leave" state.</li>
+          <li>Low 10 damage per hit relative to other Level 3s, but its broad detection (sight, proximity, touch, and sound) makes it hard to avoid noticing you.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/5/55/Robe_Transparent.png" alt="Robe" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Robe</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>250</dd>
+        <dt>Damage</dt><dd>Normal: 100 / Crouched: 50</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>13</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>6</dd>
+        <dt>Weight</dt><dd>Heavy (3)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>Can attack players hiding under objects - use open-ended hiding spots so you can exit the far side if approached.</li>
+          <li>Deals less damage to crouched targets (50 vs 100) - crouching reduces the severity of a hit if caught.</li>
+          <li>Highest stunned breakpoint of any monster (6), making it one of the hardest to lift even after stunning.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card" data-level="3">
+    <div class="card-img">
+      <span class="danger-badge danger-3">Level 3</span>
+      <img src="https://static.wikia.nocookie.net/repo-2025horror/images/6/65/Trudge_Transparent.png" alt="Trudge" loading="lazy">
+    </div>
+    <div class="card-body">
+      <h2>Trudge</h2>
+      <dl class="stats">
+        <dt>Health</dt><dd>500</dd>
+        <dt>Damage</dt><dd>Slam: 100 / Explosion: 100 (20+80) / Crouched: 35 per hit</dd>
+        <dt>Detection</dt><dd>Sight, Proximity, Touch</dd>
+        <dt>Orb Size</dt><dd>Large</dd>
+        <dt>Strength Breakpoint</dt><dd>13</dd>
+        <dt>Breakpoint (Stunned)</dt><dd>5</dd>
+        <dt>Weight</dt><dd>Very Heavy (4)</dd>
+        <dt>Attacks Crouched</dt><dd>Yes</dd>
+      </dl>
+      <div class="section-label">Combat Strategy</div>
+      <div class="combat">
+        <ul>
+          <li>One of only two monsters with 500 HP (alongside Loom) and Very Heavy weight - extremely difficult to pick up even when stunned.</li>
+          <li>Crouching reduces its hit damage to 35, but its explosion (100) and slam (100) remain dangerous regardless of stance.</li>
+          <li>Best handled with stun weapons and pit drops rather than direct damage trading.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  Data sourced from the <a href="https://repo-2025horror.fandom.com/wiki/Monsters" target="_blank" rel="noopener">R.E.P.O. Wiki - Monsters page</a> (CC-BY-SA). Built for personal reference.
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const level = btn.dataset.level;
+      cards.forEach(card => {
+        if (level === 'all' || card.dataset.level === level) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
